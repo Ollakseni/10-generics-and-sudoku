@@ -1,5 +1,8 @@
 package grid;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * This class represents a grid, which is a two-dimensional array of cells. A
  * grid can be used to represent a game board, such as a chess board, a
@@ -39,12 +42,21 @@ package grid;
  */
 public class Grid<Type> {
 
+    // TARVITAAN KENTTÄ POSITION, JOKA KERTOO MISSÄ KOORDINAATISSA OLLAAN
+    private record Position(int row, int col) {
+    }
+
+    // TIETORAKENNE, JOSSA ON AVAIMET JA ARVOT ELI KOKO SUDOKU-PELIN RUUDUKON
+    // SISÄLTÖ
+    private Map<Position, Type> cells;
+
     /**
      * Creates a new empty grid. The size of the grid is not fixed and the cells can
      * be filled and accessed in any order.
      */
     public Grid() {
         // TODO: consider instantiating your internal data structure here
+        this.cells = new HashMap<>();
     }
 
     /**
@@ -58,6 +70,9 @@ public class Grid<Type> {
      */
     public void set(int row, int col, Type value) {
         // TODO: use the row and col to store the given value
+        // LUODAAN AVAIN RIVISTÄ JA SARAKKEESTA JA TALLENNETAAN ARVO
+        // JOS RUUDUSSA OLI JO ARVO, PUT KORVAA SIIHEN UUDEN ARVON
+        cells.put(new Position(row, col), value);
     }
 
     /**
@@ -70,6 +85,8 @@ public class Grid<Type> {
      */
     public Type get(int row, int col) {
         // TODO: use the row and col to retrieve the value
-        return null;
+        // JOS AVAINTA EI LÖYDY, PITÄISI PALAUTTAA NULL TÄSSÄ TAPAUKSESSA
+        // MAP PALAUTTAA NULL JOS KYSEISESSÄ SIJAINNISSA EI OLE MITÄÄN
+        return cells.get(new Position(row, col));
     }
 }
