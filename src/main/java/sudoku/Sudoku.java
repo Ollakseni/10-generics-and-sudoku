@@ -17,15 +17,19 @@ import grid.Grid;
  */
 public class Sudoku {
 
-    // The Sudoku uses the Grid class to store the numbers on the board:
-    private final Grid<Integer> board;
+
     // SUDOKU-LUOKAN TARVITSISI TIETÄÄ MISTÄ MIHIN NUMEROARVOT SAA OLLA
     // MINKÄ KOKOINEN YKSITTÄINEN NUMERO BOKSI JA KUINKA MONTA BOKSIA
     // KOKO SUDOKU PELISSÄ ON
-    private static int SIZE = 9; // RUUDUKON LEVEYS JA KORKEUS
-    private static int BOX_SIZE = 3; // 3x3 OSANELIÖN LEVEYS JA KORKEUS
-    private static int MIN_NUMBER = 1; // PIENIN SALLITTU NUMERO
-    private static int MAX_NUMBER = 9; // SUURIN SALLITTU NUMERO
+    private static int size = 9; // RUUDUKON LEVEYS JA KORKEUS
+    private static int boxSIZE = 3; // 3x3 OSANELIÖN LEVEYS JA KORKEUS
+    private static int minNUMBER = 1; // PIENIN SALLITTU NUMERO
+    private static int maxNUMBER = 9; // SUURIN SALLITTU NUMERO
+
+
+
+    // The Sudoku uses the Grid class to store the numbers on the board:
+    private final Grid<Integer> board;
 
     /**
      * Creates a new Sudoku board with the given numbers. The board is a 9x9 grid
@@ -60,43 +64,53 @@ public class Sudoku {
          * You will likely want to create separate private methods for checking the row,
          * column and subgrid!
          */
-        // 1. TARKISTETAAN ETTÄ RIVI JA SARAKE OVAT LAUDAN SISÄLLÄ
+
+        // TODO: use the board object to check if the given number can be placed
+
+        // 1. TARKISTETAAN ENSIN, ETTÄ RIVI JA SARAKE OVAT LAUDAN SISÄLLÄ
         checkPosition(row, col);
         // 2. TARKISTETAAN, ETTÄ NUMERO ON VÄLILLÄ 1-9
-        if(number < MIN_NUMBER || number > MAX_NUMBER) {
+        if(number < minNUMBER || number > maxNUMBER) {
             throw new IllegalArgumentException();
         }
+        // 3. TARKISTETAAN, ETTÄ NUMERO EI JO ESIINNY SAMALLA RIVILLÄ
         if(rowContains(row, number)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException();  
         }
+        // 4. TARKISTETAAN, ETTÄ NUMERO EI JO ESIINNY SAMASSA KOLUMNISSA
         if(columnContains(col, number)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException();  
         }
+        // 5. PITÄISI TARKISTAA ETTÄ SAMASSA 3X3 OSANELIÖSSÄ EI JO OLE TUOTA
+        // SAMAA LUKUA
         if(boxContains(row, col, number)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException();  
         }
 
         board.set(row, col, number);
     }
+
     private boolean boxContains(int row, int col, int number) {
         return countInBox(row, col, number) > 0;
     }
 
     private int countInBox(int row, int col, int number) {
-        int startRow = (row / BOX_SIZE) * BOX_SIZE;
-        int startCol = (col / BOX_SIZE) * BOX_SIZE;
+        int startRow = (row / boxSIZE) * boxSIZE;
+        int startCol = (col / boxSIZE) * boxSIZE;
         // KUINKA MONTA KERTAA ARVO OLI BOKSISSA
         int count = 0;
 
-        for (int r = startRow; r < startRow + BOX_SIZE; r++) {
-            for (int c = startCol; c < startCol + BOX_SIZE; c++) {
+        for (int r = startRow; r < startRow + boxSIZE; r++) {
+            for (int c = startCol; c < startCol + boxSIZE; c++) {
                 if(isNumberAt(r, c, number)) {
                     count++;
                 }
-            }
+            }    
         }
         return count;
     }
+
+
 
     public boolean columnContains(int col, int number) {
         return countInColumn(col, number) > 0;
@@ -105,27 +119,29 @@ public class Sudoku {
     public boolean rowContains(int row, int number) {
         return countInRow(row, number) > 0;
     }
+
     // COUNT IN ROW LASKEE MONTAKO KERTAA NUMERO ESIINTYY SAMALLA RIVILLÄ
     private int countInRow(int row, int number) {
         int count = 0;
-        for (int col = 0; col < SIZE; col++) {
+        for (int col = 0; col < size; col++) {
             if(isNumberAt(row, col, number)) {
                 count++;
             }
         }
         return count;
     } 
+
     // COUNT IN ROW LASKEE MONTAKO KERTAA NUMERO ESIINTYY SAMALLA RIVILLÄ
     private int countInColumn(int col, int number) {
         int count = 0;
-        for (int row = 0; row < SIZE; row++) {
+        for (int row = 0; row < size; row++) {
             if(isNumberAt(row, col, number)) {
                 count++;
             }
         }
         return count;
     } 
-    
+
     // ONKO ANNETUSSA RUUDUKOSSA TUO NUMERO
     private boolean isNumberAt(int row, int col, int number) {
         Integer value = board.get(row, col);
@@ -134,10 +150,11 @@ public class Sudoku {
 
 
     private void checkPosition(int row, int col) {
-        if(row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+        if(row < 0 || row >= size || col < 0 || col >= size) {
             throw new IllegalArgumentException();
         }
     }
+
 
     /**
      * This method returns the number in the given row and column. If the cell is
@@ -148,10 +165,10 @@ public class Sudoku {
      * @return the number in the cell or null if the cell is empty
      */
     public Integer getNumber(int row, int col) throws IllegalArgumentException {
+        // TODO: use the board object to get the number in the given row and column
         checkPosition(row, col);
         return board.get(row, col);
     }
-    
 
     /**
      * This method checks if the Sudoku board is solved. The board is solved if all
@@ -163,8 +180,8 @@ public class Sudoku {
         // PITÄISI TAAS KÄYDÄ LÄPI KOKO SUDOKU PÖYTÄ ELI KAKSI
         // SISÄKKÄISTÄ FOR LAUSETTA
 
-        for (int row = 0; row < SIZE; row++) {
-            for (int col = 0; col < SIZE; col++) {
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
                 
                 // ARVON HAKEMINEN BOARDIN GET METODILLA
                 Integer number = board.get(row, col);
@@ -206,49 +223,42 @@ public class Sudoku {
      */
     @Override
     public String toString() {
-        // TULOSTUKSEN VOISI TEHDÄ PERUS STRING LUOKALLA TAI SITTEN TAPAUS
-        // JOSSA STRINGIIN KOKOAJAN LISÄILLÄÄN JOTAIN NIIN STRINGBUILDER ON VÄHÄN
-        // LOOGISEMPI JA SUORITUSKYKYISEMPI, KOSKA PERUS STRING ON IMMUTABLE
-        // ELI PERUS STRINGIÄ EI VOIM UUTTAA MUUTEN KUIN, ETTÄ TEHDÄÄN AINA KOPIO
-        
+        // TULOSTUKSEN VOISI TEHDÄ PERUS STRING LUOKALLA TAI SITTEN TAPAUS,
+        // JOSSA STRINGIIN KOKOAJAN LISÄILLÄÄN JOTAIN, NIIN STRINGBUILDER ON
+        // VÄHÄN LOOGISEMPI JA SUORITUSKYKYISEMPI, KOSKA PERUS STRING ON IMMUTABLE
+        // ELI PERUS STRINGIÄ EI VOI MUUTTAA MUUTEN KUIN, ETTÄ TEHDÄÄN AINA KOPIO
+
         StringBuilder sb = new StringBuilder();
 
-        for (int row = 0; row < SIZE; row++) {
-            // JOS OLLAAN EKALLA RIVILLÄ JA TARKEMMIN 3 JA 7 HALUTAAN MERKIT
-            if (row > 0 &&  (row % BOX_SIZE == 0)) {
-                sb.append("...... ...... ......\n");
+        for (int row = 0; row < size; row++) {
+            // JOS OLLAAN SUDOKUN EKALLA RIVILLÄ JA TARKEMMIN 3 JA 7
+            // HALUTAAN ----- MERKIT
+            if(row > 0 && (row % boxSIZE == 0)) {
+                sb.append("------ ------ ------\n");
             }
-
-            for (int col = 0; col < SIZE; col++) {
-                if(col > 0 && (col % BOX_SIZE == 0)) {
+        
+            for (int col = 0; col < size; col++) {
+                // PYSTYEROTINMERKIT
+                if(col > 0 && (col % boxSIZE == 0)) {
                     sb.append("| ");
                 }
+                // TÄSSÄ KOHDEN PITÄISI KAIVAA VARSINAINEN SOLUN ARVO TÄSSÄ KOHTAA
+                // MISTÄ HAETTAISIIN YHDEN SOLUN ARVO?
                 Integer numero = board.get(row, col);
                 if(numero == null) {
-                    // LISÄTÄÄN STRINGBUILDERIIN PISTE MERKKI
-                    sb.append(". ");
+                        // LISÄTÄÄN STRINGBUILDERIIN PISTE MERKKI
+                    sb.append(".");
                 } else {
-                    // ARVO TULOSTUS
+                    // ARVON TULOSTUS
                     sb.append(numero.toString());
                 }
-                if(col < SIZE - 1) {
+                if(col < size - 1) {
                     sb.append(" ");
                 }
             }
-            sb.append("\n");
+            sb.append("\n");  
         }
-        return """
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ------ ------- ------
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ------ ------- ------
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                """;
+        return sb.toString();
+
     }
 }
